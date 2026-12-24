@@ -1,96 +1,87 @@
-<div align="center">
+# 여형구
 
-# 여형구 · AI / ML Engineer
+AI 엔지니어 · 컴퓨터 비전, LLM
 
-**AI Engineer · Computer Vision · MLOps · LLM / RAG · VLM**
+스타트업에서 2년 3개월간 항공 수하물 X-ray 보안검색 AI를 맡아 왔습니다. 데이터 구축과 모델 학습부터 LLM 서비스 백엔드까지 다룹니다.
 
-*모델보다 데이터를 먼저 보고, 반복되는 일은 도구로 바꿉니다.*
+## 실무에서 한 일
 
-![Data-Centric CV](https://img.shields.io/badge/Data--Centric%20CV-059669?style=flat-square&logoColor=white)
-![MLOps](https://img.shields.io/badge/MLOps-7C3AED?style=flat-square&logoColor=white)
-![LLM · RAG · Agent](https://img.shields.io/badge/LLM%20%C2%B7%20RAG%20%C2%B7%20Agent-2563EB?style=flat-square&logoColor=white)
+- 라벨 정제: mAP 0.50 → 0.86<br>모델은 그대로 두고, 라벨 50만 장을 임베딩 클러스터링과 직접 만든 검수 도구로 정제했습니다.
+- 오토라벨링: 10만 장을 혼자 처리, 외주 환산 약 3,000만 원<br>소량만 손으로 라벨링해 YOLO11-seg를 학습하고, 자동 라벨링과 검수, 재학습을 반복했습니다.
+- 합성 데이터 가속: 약 2주 → 반나절<br>X-ray 합성 이미지 100만 장의 색 입히기를 GPU(CuPy)와 병렬 처리로 옮겼습니다.
 
-</div>
+## 서비스
 
-<br>
+지금 바로 열어 볼 수 있습니다.
 
-## 소개
+<p>
+<a href="https://my-travel-tau-five.vercel.app"><img src="images/travel.jpg" width="49%" alt="여행지 랜덤 룰렛 화면"></a>
+<a href="https://minecraft-skin-maker.vercel.app"><img src="images/skin.jpg" width="49%" alt="마인크래프트 스킨 작업대 화면"></a>
+</p>
 
-스타트업에서 2년 3개월간, 항공 수하물 X-ray 보안검색 도메인에서 데이터 파이프라인부터 모델 학습, LLM 서비스까지 AI 개발의 전 과정을 직접 맡아왔습니다. 모델 성능이 막히면 원인을 데이터에서 찾아 오토라벨링·검수·클러스터링 도구를 직접 만들어 라벨을 정제했고, 반복되는 작업은 AI 코딩 도구를 활용해 빠르게 자동화했습니다. 
+### [여행지 랜덤 룰렛](https://my-travel-tau-five.vercel.app)
 
-Computer Vision을 코어로 LLM·RAG·Agent와 백엔드·MLOps까지 폭넓게 다루며, 모델 개발에 그치지 않고 테스트·CI·평가·로깅 등 **운영을 전제로** 시스템을 0부터 직접 설계·구축하는 데 강점이 있습니다.
+국내 여행지를 무작위로 뽑아 주는 웹 서비스
 
-<br>
+- 전국 시/군/구에서 뽑고 읍/면/동까지 좁혀 줍니다.
+- 가까운 장소를 좌표로 추려 동선을 짜고, AI가 그 후보 안에서 하루 코스를 고릅니다.
+- 기술: React, Vercel, OpenAI API, TourAPI, 카카오맵
 
-## Featured Projects
+### [마인크래프트 스킨 작업대](https://minecraft-skin-maker.vercel.app)
 
-### [xray-agent-platform](https://github.com/wahoman/xray-agent-platform) (Private)
+사진이나 캐릭터 이름으로 마인크래프트 스킨을 만드는 웹 서비스
 
-RAG 문서 질의응답 + X-ray 이미지 판독을 **하나의 Agent가 상황에 맞게 골라 쓰는** FastAPI 백엔드
+- AI가 머리 모양, 안경, 옷 무늬 같은 특징을 정리하면 코드가 64×64 스킨으로 그립니다.
+- 결과를 3D로 돌려 보고, 고칠 점을 글로 적어 다시 고칠 수 있습니다.
+- 기술: JavaScript, OpenAI API, MediaPipe, Supabase, Vercel
 
-- **LangGraph 라우팅** — `route → rag / chat / vision → generate` + LLM 실패 시 폴백
-- **멀티모달 VLM** — vision 경로에서 **VLM(gpt-4o)로 이미지를 직접 판독** (탐지 텍스트만 넘기지 않음)
-- **2-Stage 검색** — Qdrant 벡터 + PostgreSQL 키워드를 **RRF 융합** 후 LLM reranker로 재정렬
-- 장비 매뉴얼 기반 **hit@k 평가셋 50케이스** · async · 에러 표준화(request-id) · pytest · CI · Docker Compose
-- **Kubernetes(Helm) 배포** — Compose 스택을 Helm 차트로 전환 · initContainer 기동 순서 · 헬스체크 기반 자가복구 (minikube 검증)
+## 비공개 프로젝트
 
-### [ml-experiment-launcher](https://github.com/wahoman/ml-experiment-launcher) (Private)
+코드가 비공개라 링크 없이 소개합니다.
 
-데이터셋 빌드 → 학습 → 검증 → 평가를 한 화면으로 묶은 **YOLO 통합 실험 런처**
+### xray-agent-platform
 
-- **subprocess 학습 격리** — UI가 죽어도 학습은 계속, SIGTERM 안전 중단
-- **symlink 가상 데이터셋** — 실험마다 데이터 복제 없이 구성
-- **MLflow 실험 추적** — params·metrics 자동 기록 + 과거 실험 소급 등록(backfill)
-- **ONNX · TorchScript · TensorRT Export** — 장비 탑재 배포 흐름까지 연결 · 탭별 모듈 구조 · CI
+장비 매뉴얼 질문에 원문 근거와 함께 답하는 에이전트
 
-### [object-cluster-refine](https://github.com/wahoman/object-cluster-refine) (Private)
+- 답 옆의 쪽 번호를 누르면 매뉴얼 원문이 열리고, 매뉴얼에 없는 내용은 없다고 답하게 했습니다.
+- X-ray 이미지 판독도 같은 에이전트가 처리합니다.
+- 기술: FastAPI, LangGraph, Qdrant, PostgreSQL, React, Helm
 
-YOLO 라벨 정제를 위한 **비지도 pseudo-class 발견** 파이프라인
+### ml-experiment-launcher
 
-- **DINOv2(768D) + X-ray 색(75D) + 크기** 특징 융합 → UMAP → HDBSCAN
-- 실무에서 **mAP 0.50 → 0.86**을 만든 기법을 범용 패키지로 공개
-- lazy import 설계 — torch 없이도 CLI·테스트 동작 · pytest · CI
+YOLO 데이터셋 구성, 학습, 실험 비교를 한곳에서 하는 도구
 
-### [Auto-Labeling](https://github.com/wahoman/Auto-Labeling) (Private)
+- 원본을 복사하지 않고 링크로 실험용 데이터셋을 만듭니다.
+- 학습은 화면과 별개로 돌아서, 브라우저를 닫아도 계속됩니다.
+- 기술: React, FastAPI, MLflow, ONNX
 
-X-ray 데이터셋을 혼자 대규모로 구축·정제한 **오토라벨링 · 검수 파이프라인**
+### object-cluster-refine
 
-- **Few-shot 오토라벨링** — 소량 수동 라벨로 YOLO11-seg 학습 → 그 모델로 대량 오토라벨링 → 검수·재학습 반복
-- **PyQt 로컬 검수 뷰어** — 키보드 한 손 조작, 삭제 되돌리기 (웹 업로드 없이 보안·속도 확보)
-- 10만 장 규모를 혼자 처리해 **외주 환산 약 3,000만 원 절감** · 클래스 세분화로 성능 개선·오탐 감소
+한 클래스에 섞인 물체를 생김새로 나누는 도구
 
-### [Lora — X-ray 위협물 이미지 생성](https://github.com/wahoman/Lora) (Private)
+- 비슷한 물체끼리 자동으로 묶고, 브라우저에서 합치거나 나눕니다.
+- 다듬은 결과를 바로 학습할 수 있는 YOLO 데이터셋으로 내보냅니다.
+- 기술: DINOv2, UMAP, HDBSCAN
 
-부족한 X-ray 위협물 클래스 데이터를 **Stable Diffusion LoRA 파인튜닝**으로 생성해 보강
+### Auto-Labeling
 
-- **SD 1.5 + LoRA (kohya_ss)** — 소량 데이터로 직접 파인튜닝해 X-ray 가위 이미지 생성
-- **데이터 중심 실험** — 30장 vs 150장 학습 비교로 데이터 양이 생성 품질에 미치는 영향 검증
-- 물리 기반 합성(TIP)과 함께, 데이터 부족을 **생성 모델로도 보강**
+적은 손작업으로 YOLO-seg 학습용 라벨을 만드는 도구
 
-### [My_Travel](https://github.com/wahoman/My_Travel) · [Live ↗](https://my-travel-tau-five.vercel.app) (Private)
+- 소량으로 학습한 모델이 나머지를 자동으로 라벨링합니다.
+- 틀렸을 것 같은 라벨부터 키보드로 검수합니다.
+- 기술: YOLO-seg, PySide6
 
-SVG 지도에서 고르면 읍/면/동까지 뽑아주는 **여행지 랜덤 룰렛** (배포·운영 중)
+### Lora
 
-- 프론트(React)·백엔드·배포까지 혼자 **end-to-end**로 구현 · 콜드스타트 이슈에 정적 + Vercel 전환
-- 전국 **247개 시/군/구 → 읍/면/동** 데이터 직접 구축 · OpenAI 코스 생성 · 카카오맵·카카오톡 공유 · SEO
+X-ray 가위 이미지를 생성해 본 실험
 
-<br>
+- 그림과 캡션 점검, 학습, 원본과의 비교 보고서까지 명령 하나로 돌립니다.
+- 기술: Stable Diffusion 1.5, LoRA
 
-## Highlights
+## 기술
 
-- **라벨 정제로 성능 개선** — 임베딩 클러스터링 + 자체 검수 도구로 50만 장 라벨 정제, 모델 변경 없이 **mAP 0.50 → 0.86**
-- **비용 절감** — few-shot 오토라벨링으로 10만 장을 직접 처리, **외주 환산 약 3,000만 원 절감**
-- **GPU 가속** — TIP 합성 100만 장 컬러매핑을 NumPy → CuPy(GPU)+병렬로 **약 2주 → 반나절**
-- **실험 자동화** — 매 실험 수 시간의 수동 작업 → 통합 런처 + MLflow로 **클릭 한 번**
-- **데이터 운영** — 100GB 학습 데이터를 버전별 SQLite DB로 **1GB 이하 보관**, 반복 업무를 **40여 개 도구**로 자동화
-- **생성 데이터 증강** — 부족한 위협물 클래스를 **Stable Diffusion LoRA 파인튜닝**으로 생성해 보강 (물리 합성 + 생성 모델 이중 접근)
-
-<br>
-
-## Tech Stack
-
-- **CV / ML** — `Python` `PyTorch` `YOLO11 / seg` `DINOv2` `UMAP` `HDBSCAN` `OpenCV` `CuPy(CUDA)` `NumPy` `Pandas` `Stable Diffusion` `LoRA(kohya_ss)` `imgaug`
-- **LLM / Agent** — `LangGraph` `VLM(gpt-4o)` `Qdrant` `RRF Hybrid` `LLM Reranker` `OpenAI API`
-- **Backend / MLOps** — `FastAPI` `PostgreSQL` `SQLite` `Docker(Compose)` `Kubernetes(Helm)` `GitHub Actions CI` `MLflow` `ONNX/TensorRT` `Gradio` `PyQt`
-- **Web** — `React` `Vercel` `외부 API 연동(OpenAI·TourAPI·KakaoMap)`
-- **AI 코딩 도구** — `Claude` `Cursor` `GPT` `Gemini`
+| 분야 | 쓰는 것 |
+|---|---|
+| 비전 | Python, PyTorch, YOLO, OpenCV, CuPy |
+| LLM | LangGraph, Qdrant, OpenAI API |
+| 백엔드와 운영 | FastAPI, PostgreSQL, Docker, Kubernetes(Helm), GitHub Actions, MLflow |
